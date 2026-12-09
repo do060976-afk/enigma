@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, Archive, ArrowDownToLine, ArrowUpFromLine, BookOpen, CheckCircle2, ChevronRight, CircleHelp, FilePlus2, FlaskConical, FolderOpen, Lightbulb, Menu, MessageSquare, Plus, Search, Send, ShieldCheck, Sparkles, Trash2, WandSparkles, X } from 'lucide-react'
+import { Activity, Archive, ArrowDownToLine, ArrowUpFromLine, BookOpen, CheckCircle2, ChevronRight, CircleHelp, FilePlus2, FlaskConical, FolderOpen, Lightbulb, Plus, ShieldCheck, Sparkles, Trash2, WandSparkles } from 'lucide-react'
 import { analyze, methods, type Finding } from './engine'
 import { getCases, removeCase, saveCase, type CaseFile } from './storage'
 
