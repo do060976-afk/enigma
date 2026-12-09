@@ -16,7 +16,10 @@ export function analyze(text: string): Analysis {
   const findings: Finding[] = []
   const observations: string[] = []
   if (!input) return { findings, observations: ['Aucun contenu à analyser.'] }
-  if (/^(?:[1-9]|1\\d|2[0-6])(?:[\\s,;.-]+(?:[1-9]|1\\d|2[0-6]))+$/.test(input)) {\n    add(findings, 'A1Z26', 'Conversion', input.split(/[\\s,;.-]+/).map(n => alphabet[Number(n)-1] ?? '?').join(''), 'Conversion des nombres 1 à 26 en lettres.', 0.7)\n  }\n  if (/^[A-Za-z\s]+$/.test(input)) {
+  if (/^(?:[1-9]|1\d|2[0-6])(?:[\s,;.-]+(?:[1-9]|1\d|2[0-6]))+$/.test(input)) {
+    add(findings, 'A1Z26', 'Conversion', input.split(/[\s,;.-]+/).map(n => alphabet[Number(n)-1] ?? '?').join(''), 'Conversion des nombres 1 à 26 en lettres.', 0.7)
+  }
+  if (/^[A-Za-z\s]+$/.test(input)) {
     observations.push('Le contenu utilise uniquement des lettres latines et des espaces.')
     for (let shift = 1; shift < 26; shift++) {
       const decoded = input.replace(/[A-Za-z]/g, c => {
