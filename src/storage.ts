@@ -1,4 +1,4 @@
-export type CaseFile = { id: string; title: string; content: string; createdAt: string; updatedAt: string }
+export type CaseFile = { id: string; title: string; content: string; createdAt: string; updatedAt: string; imageDataUrl?: string; imageName?: string; visualNotes?: string; hypotheses?: string }
 const DB_NAME = 'enigma-local'
 const STORE = 'investigations'
 function openDb(): Promise<IDBDatabase> {
@@ -28,6 +28,7 @@ export async function saveCase(item: CaseFile): Promise<void> {
       request.onerror = () => reject(request.error)
     })
   } catch {
+    if (item.imageDataUrl) throw new Error('IndexedDB indisponible : une image ne peut pas être enregistrée de façon fiable dans localStorage.')
     const all = await getCases()
     localStorage.setItem('enigma-cases', JSON.stringify([item, ...all.filter(x => x.id !== item.id)]))
   }
