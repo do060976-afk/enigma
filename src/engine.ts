@@ -16,7 +16,7 @@ export function analyze(text: string): Analysis {
   const findings: Finding[] = []
   const observations: string[] = []
   if (!input) return { findings, observations: ['Aucun contenu à analyser.'] }
-  if (/^[A-Za-z\s]+$/.test(input)) {
+  if (/^(?:[1-9]|1\\d|2[0-6])(?:[\\s,;.-]+(?:[1-9]|1\\d|2[0-6]))+$/.test(input)) {\n    add(findings, 'A1Z26', 'Conversion', input.split(/[\\s,;.-]+/).map(n => alphabet[Number(n)-1] ?? '?').join(''), 'Conversion des nombres 1 à 26 en lettres.', 0.7)\n  }\n  if (/^[A-Za-z\s]+$/.test(input)) {
     observations.push('Le contenu utilise uniquement des lettres latines et des espaces.')
     for (let shift = 1; shift < 26; shift++) {
       const decoded = input.replace(/[A-Za-z]/g, c => {
@@ -31,9 +31,6 @@ export function analyze(text: string): Analysis {
     })
     add(findings, 'Atbash', 'Substitution', atbash, 'Alphabet inversé : A devient Z, B devient Y, etc.', 0.45)
     const letters = input.toUpperCase().replace(/[^A-Z]/g, '')
-    if (/^(?:[1-9]|1\d|2[0-6])(?:[\s,;.-]+(?:[1-9]|1\d|2[0-6]))+$/.test(input)) {
-      add(findings, 'A1Z26', 'Conversion', input.split(/[\s,;.-]+/).map(n => alphabet[Number(n)-1] ?? '?').join(''), 'Conversion des nombres 1 à 26 en lettres.', 0.7)
-    }
     if (letters.length >= 8) observations.push('Le texte pourrait aussi être une substitution, une transposition ou un message avec clé.')
   }
   if (/^[.\-\s/|]+$/.test(input) && /[.\-]/.test(input)) {
